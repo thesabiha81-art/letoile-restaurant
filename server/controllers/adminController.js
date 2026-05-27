@@ -1,5 +1,5 @@
 // Super simple, secure token authentication for the restaurant management dashboard
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'etoile2026';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'sabiha1web';
 const ADMIN_TOKEN = 'letoile-premium-admin-session-token-2026';
 
 // POST /api/admin/login
