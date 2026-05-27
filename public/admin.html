@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="L'Étoile Sanctuary Management Panel. Protected dashboard for restaurant operations.">
+  
+  <title>Sanctuary Dashboard — L'Étoile Fine Dining</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <!-- Custom Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  
+  <style>
+    /* Premium Admin Page Styling overrides */
+    .admin-wrapper {
+      min-height: 100vh;
+      background: radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.04) 0%, var(--bg-dark) 80%);
+      padding: 120px 0 60px 0;
+    }
+    
+    /* Elegant Login Overlay */
+    .admin-login-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg-dark);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition-smooth);
+    }
+    .admin-login-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+      text-align: center;
+    }
+    .login-logo {
+      font-size: 2.2rem;
+      margin-bottom: 30px;
+    }
+    .login-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    /* Dashboard Panel Layout */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .stat-card {
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stat-val {
+      font-size: 2.2rem;
+      font-family: var(--font-serif);
+      color: var(--gold-primary);
+      font-weight: 700;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    
+    /* Luxury Data Table */
+    .table-container {
+      overflow-x: auto;
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-blur);
+    }
+    .admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    .admin-table th {
+      background: rgba(212, 175, 55, 0.05);
+      border-bottom: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 16px 20px;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+    .admin-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      color: var(--text-light);
+      vertical-align: middle;
+    }
+    .admin-table tr:hover td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+    .booking-id {
+      font-family: monospace;
+      color: var(--gold-primary);
+      font-weight: 600;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border-radius: 12px;
+      font-weight: 500;
+      text-align: center;
+      width: 100px;
+    }
+    .status-badge.confirmed {
+      background: rgba(40, 167, 69, 0.1);
+      border: 1px solid rgba(40, 167, 69, 0.4);
+      color: #72db8c;
+    }
+    .status-badge.pending {
+      background: rgba(255, 193, 7, 0.1);
+      border: 1px solid rgba(255, 193, 7, 0.4);
+      color: #ffd466;
+    }
+    .status-badge.seated {
+      background: rgba(23, 162, 184, 0.1);
+      border: 1px solid rgba(23, 162, 184, 0.4);
+      color: #82e3f0;
+    }
+    .status-badge.cancelled,
+    .status-badge.declined {
+      background: rgba(220, 53, 69, 0.1);
+      border: 1px solid rgba(220, 53, 69, 0.4);
+      color: #f5848e;
+    }
+    
+    .status-selector {
+      background: var(--bg-dark);
+      border: 1px solid var(--border-gold);
+      color: var(--text-light);
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      font-family: var(--font-sans);
+      border-radius: 2px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+    .status-selector:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+    }
+    .requests-td {
+      font-size: 0.85rem;
+      max-width: 200px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      color: var(--text-muted);
+      cursor: help;
+    }
+    .logout-btn {
+      padding: 8px 16px;
+      font-size: 0.75rem;
+    }
+    
+    @media (max-width: 992px) {
+      .stat-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 576px) {
+      .stat-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header / Frosted Glass Navigation
+       ========================================================================== -->
+  <header class="header" id="mainHeader">
+    <div class="container nav-container">
+      <a href="/" class="logo" id="logoLink">
+        <svg class="logo-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>L'ÉTOILE</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="/" class="nav-link" id="navHome">Home</a>
+        <a href="/menu" class="nav-link" id="navMenuPage">Menu</a>
+        <a href="/reservations" class="nav-link" id="navReservations">Reservations</a>
+        <a href="/admin" class="nav-link active" id="navAdmin">Dashboard</a>
+        <button class="btn btn-outline logout-btn" id="adminLogoutBtn" style="display: none;">Logout</button>
+      </nav>
+
+      <button class="burger" id="burgerToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Secure Login Screen
+       ========================================================================== -->
+  <div class="admin-login-overlay" id="loginOverlay">
+    <div class="glass-card login-card">
+      <div class="logo login-logo" style="justify-content: center; margin-bottom: 10px;">
+        <svg class="logo-star" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>L'ÉTOILE</span>
+      </div>
+      <h2 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 25px; color: var(--gold-light);">Sanctuary Management Portal</h2>
+      
+      <form class="login-form" id="loginForm">
+        <div class="form-group" style="text-align: left;">
+          <label for="adminPass" class="input-label">Security Password</label>
+          <input type="password" id="adminPass" class="input-field" placeholder="Enter dashboard password" required>
+        </div>
+        <button type="submit" class="btn btn-gold" id="loginSubmitBtn">Unveil Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Sanctuary Dashboard HUD
+       ========================================================================== -->
+  <main class="admin-wrapper" id="dashboardPanel" style="display: none;">
+    <div class="container">
+      
+      <div class="dashboard-grid">
+        <!-- Title bar -->
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1px solid var(--border-gold); padding-bottom: 20px;">
+          <div>
+            <span class="section-subtitle" style="margin-bottom: 5px;">Restaurant Seating HUD</span>
+            <h1 class="text-gradient" style="font-size: 2.8rem; font-family: var(--font-serif); font-weight: 700;">Operations Control</h1>
+          </div>
+          <p style="font-size: 0.85rem; color: var(--gold-primary);">L'Étoile Staff Session Active</p>
+        </div>
+
+        <!-- HUD Statistics -->
+        <div class="stat-row">
+          <div class="glass-card stat-card">
+            <span class="stat-val" id="statTotal">0</span>
+            <span class="stat-label">Total Logs</span>
+          </div>
+          <div class="glass-card stat-card" style="border-color: rgba(40, 167, 69, 0.3);">
+            <span class="stat-val" id="statConfirmed" style="color: #72db8c;">0</span>
+            <span class="stat-label">Confirmed</span>
+          </div>
+          <div class="glass-card stat-card" style="border-color: rgba(255, 193, 7, 0.3);">
+            <span class="stat-val" id="statPending" style="color: #ffd466;">0</span>
+            <span class="stat-label">Pending</span>
+          </div>
+          <div class="glass-card stat-card" style="border-color: rgba(220, 53, 69, 0.3);">
+            <span class="stat-val" id="statCancelled" style="color: #f5848e;">0</span>
+            <span class="stat-label">Cancelled</span>
+          </div>
+        </div>
+
+        <!-- Reservation Data Grid -->
+        <div class="form-group">
+          <label class="input-label" style="margin-bottom: 8px;">Active Reservations Feed</label>
+          <div class="table-container">
+            <table class="admin-table" id="bookingsTable">
+              <thead>
+                <tr>
+                  <th>Ticket ID</th>
+                  <th>Guest</th>
+                  <th>Date & Hour</th>
+                  <th>Size</th>
+                  <th>Dining Area</th>
+                  <th>Requests</th>
+                  <th>Status</th>
+                  <th>Operations</th>
+                </tr>
+              </thead>
+              <tbody id="bookingsTableBody">
+                <tr>
+                  <td colspan="8" style="text-align: center; padding: 40px; color: var(--gold-primary);">Opening operations logs...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+[
+  {
+    "id": "app-1",
+    "name": "Pan-Seared Hokkaido Scallops",
+    "description": "Pan-seared Hokkaido scallops, caramelized sunchoke purée, truffle foam, and shaved hazelnut.",
+    "price": 28,
+    "category": "appetizers",
+    "dietary": ["gluten-free"],
+    "image": "/assets/images/scallops.jpg",
+    "featured": true
+  },
+  {
+    "id": "app-2",
+    "name": "Pan-Seared Duck Foie Gras",
+    "description": "Seared artisanal duck foie gras, wild berry compote, brioche toast, and a 12-year aged balsamic reduction.",
+    "price": 32,
+    "category": "appetizers",
+    "dietary": [],
+    "image": "/assets/images/foie_gras.jpg",
+    "featured": false
+  },
+  {
+    "id": "app-3",
+    "name": "Truffle Burrata",
+    "description": "Creamy heirloom burrata, shaved black summer truffles, organic baby heirloom tomatoes, basil-infused oil, and toasted focaccia.",
+    "price": 24,
+    "category": "appetizers",
+    "dietary": ["vegetarian"],
+    "image": "/assets/images/burrata.jpg",
+    "featured": true
+  },
+  {
+    "id": "main-1",
+    "name": "Rossini Beef Tenderloin",
+    "description": "Prime dry-aged beef tenderloin, seared foie gras, shaved Périgord black truffles, Yukon gold potato mousseline, and Madeira jus.",
+    "price": 68,
+    "category": "mains",
+    "dietary": ["gluten-free"],
+    "image": "/assets/images/filet_rossini.jpg",
+    "featured": true
+  },
+  {
+    "id": "main-2",
+    "name": "Wild Orange Glazed Duck",
+    "description": "Crispy heritage duck breast, blood orange glaze, caramelized parsnip cream, roasted baby turnips, and grand marnier reduction.",
+    "price": 48,
+    "category": "mains",
+    "dietary": ["gluten-free", "nut-free"],
+    "image": "/assets/images/duck.jpg",
+    "featured": false
+  },
+  {
+    "id": "main-3",
+    "name": "Porcini and Morel Mushroom Risotto",
+    "description": "Creamy Acquerello carnaroli rice, wild porcini and morille mushrooms, 36-month Parmigiano-Reggiano, and white truffle oil.",
+    "price": 38,
+    "category": "mains",
+    "dietary": ["vegetarian", "gluten-free", "nut-free"],
+    "image": "/assets/images/risotto.jpg",
+    "featured": true
+  },
+  {
+    "id": "main-4",
+    "name": "Atlantic Halibut in Champagne Beurre Blanc",
+    "description": "Pan-roasted Atlantic halibut, braised leeks, organic sea asparagus, and a caviar-infused champagne beurre blanc.",
+    "price": 52,
+    "category": "mains",
+    "dietary": ["gluten-free", "nut-free"],
+    "image": "/assets/images/halibut.jpg",
+    "featured": false
+  },
+  {
+    "id": "dessert-1",
+    "name": "Grand Cru Chocolate Soufflé",
+    "description": "Warm, airy Valrhona chocolate soufflé (70% Guanaja), served with Madagascar bourbon vanilla bean gelato.",
+    "price": 18,
+    "category": "desserts",
+    "dietary": ["vegetarian", "nut-free"],
+    "image": "/assets/images/souffle.jpg",
+    "featured": true
+  },
+  {
+    "id": "dessert-2",
+    "name": "Apple Tarte Tatin",
+    "description": "Caramelized Granny Smith apples on puff pastry, flavored with Calvados, served with crème fraîche ice cream.",
+    "price": 16,
+    "category": "desserts",
+    "dietary": ["vegetarian"],
+    "image": "/assets/images/tarte_tatin.jpg",
+    "featured": false
+  },
+  {
+    "id": "dessert-3",
+    "name": "Vanilla Mille-Feuille",
+    "description": "Crisp caramel puff pastry layers, Madagascar vanilla crème diplomate, and salted butter caramel drizzle.",
+    "price": 16,
+    "category": "desserts",
+    "dietary": ["vegetarian", "nut-free"],
+    "image": "/assets/images/mille_feuille.jpg",
+    "featured": false
+  },
+  {
+    "id": "drink-1",
+    "name": "Chateau Margaux 2015",
+    "description": "A deep and complex Bordeaux grand cru classé, rich with notes of black currant, violet, and hints of spice.",
+    "price": 120,
+    "category": "drinks",
+    "dietary": ["vegetarian", "vegan", "gluten-free", "nut-free"],
+    "image": "/assets/images/margaux.jpg",
+    "featured": true
+  },
+  {
+    "id": "drink-2",
+    "name": "L'Etoile Royale Champagne Cocktail",
+    "description": "Signature champagne cocktail with Dom Pérignon, gold dust, elderflower liqueur, and a dash of lemon essence.",
+    "price": 28,
+    "category": "drinks",
+    "dietary": ["vegetarian", "vegan", "gluten-free", "nut-free"],
+    "image": "/assets/images/etoile_royale.jpg",
+    "featured": true
+  },
+  {
+    "id": "drink-3",
+    "name": "Golden Nectar (Non-Alcoholic)",
+    "description": "Organic white grape nectar, sparkling spring water, pressed ginger, honey-pear syrup, and edible rose petals.",
+    "price": 18,
+    "category": "drinks",
+    "dietary": ["vegetarian", "gluten-free", "nut-free"],
+    "image": "/assets/images/nectar_dore.jpg",
+    "featured": false
+  }
+]

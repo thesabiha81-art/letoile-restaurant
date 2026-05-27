@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore L'Étoile's bespoke seasonal menu. A curated selection of premium French classics and contemporary signatures.">
+  
+  <title>The Culinary Menu — L'Étoile Fine Dining</title>
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <!-- Custom Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+  
+  <style>
+    /* Unique styling for Menu Page elements */
+    .menu-header-bg {
+      height: 40vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.95)), url('/assets/images/hero_plate.jpg');
+      background-size: cover;
+      background-position: center;
+      text-align: center;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .menu-filter-container {
+      margin-top: -50px;
+      margin-bottom: 50px;
+      position: relative;
+      z-index: 10;
+    }
+    .filter-card {
+      padding: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .search-box-wrapper {
+      position: relative;
+      width: 100%;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(7, 7, 9, 0.6);
+      border: 1px solid var(--border-gold);
+      padding: 16px 20px;
+      padding-left: 50px;
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      font-size: 0.95rem;
+      border-radius: 2px;
+      transition: var(--transition-fast);
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--gold-primary);
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.15);
+    }
+    .search-icon {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gold-primary);
+    }
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .filter-tab {
+      background: transparent;
+      border: 1px solid var(--border-gold);
+      color: var(--text-muted);
+      padding: 10px 24px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      border-radius: 2px;
+    }
+    .filter-tab:hover,
+    .filter-tab.active {
+      color: var(--gold-primary);
+      border-color: var(--gold-primary);
+      background: rgba(212, 175, 55, 0.05);
+    }
+    .dietary-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid rgba(212, 175, 55, 0.1);
+      padding-top: 20px;
+    }
+    .dietary-checkbox {
+      display: none;
+    }
+    .dietary-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      padding: 6px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 20px;
+      cursor: pointer;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+    .dietary-label:hover {
+      border-color: var(--border-gold);
+      color: var(--text-light);
+    }
+    .dietary-checkbox:checked + .dietary-label {
+      background: var(--gold-primary);
+      border-color: var(--gold-primary);
+      color: var(--bg-dark);
+      font-weight: 500;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+      margin-bottom: 90px;
+    }
+    .menu-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .menu-card-img {
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .menu-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+    .menu-card:hover .menu-card-img img {
+      transform: scale(1.05);
+    }
+    .menu-card-content {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .menu-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .menu-card-title {
+      font-size: 1.25rem;
+      font-family: var(--font-serif);
+      transition: var(--transition-fast);
+    }
+    .menu-card:hover .menu-card-title {
+      color: var(--gold-primary);
+    }
+    .menu-card-price {
+      font-family: var(--font-serif);
+      color: var(--gold-primary);
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+    .menu-card-desc {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      flex-grow: 1;
+    }
+    .menu-dietary-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .menu-dietary-tag {
+      font-size: 0.65rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--gold-light);
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+    }
+    .no-results-icon {
+      font-size: 3rem;
+      color: var(--gold-primary);
+      margin-bottom: 16px;
+    }
+    @media (max-width: 992px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        max-width: 450px;
+        margin: 0 auto 60px auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Header / Frosted Glass Navigation
+       ========================================================================== -->
+  <header class="header" id="mainHeader">
+    <div class="container nav-container">
+      <a href="/" class="logo" id="logoLink">
+        <svg class="logo-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+        </svg>
+        <span>L'ÉTOILE</span>
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <a href="/" class="nav-link" id="navHome">Home</a>
+        <a href="/menu" class="nav-link active" id="navMenuPage">Menu</a>
+        <a href="/reservations" class="nav-link" id="navReservations">Reservations</a>
+        <a href="/reservations" class="btn btn-gold btn-newsletter" id="navReserveBtn">Book Table</a>
+      </nav>
+
+      <button class="burger" id="burgerToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         Menu Page Header
+         ========================================================================== -->
+    <section class="menu-header-bg" id="menuHeader">
+      <div class="container">
+        <span class="section-subtitle" style="margin-bottom: 5px;">Michelin-Starred Gastronomy</span>
+        <h1 class="text-gradient" style="font-size: 3.5rem; font-family: var(--font-serif); font-weight: 700;">The Gourmet Menu</h1>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Filter Card & Navigation Panel
+         ========================================================================== -->
+    <section class="container" id="menuFiltering">
+      <div class="glass-card filter-card menu-filter-container">
+        <!-- Search bar -->
+        <div class="search-box-wrapper">
+          <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" placeholder="Search dishes, profiles, or culinary ingredients..." class="search-input" id="menuSearch" aria-label="Search Gourmet Menu">
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="categoryTabs">
+          <button class="filter-tab active" data-category="all" id="tabAll">All Selections</button>
+          <button class="filter-tab" data-category="appetizers" id="tabAppetizers">Appetizers</button>
+          <button class="filter-tab" data-category="mains" id="tabMains">Main Courses</button>
+          <button class="filter-tab" data-category="desserts" id="tabDesserts">Desserts</button>
+          <button class="filter-tab" data-category="drinks" id="tabDrinks">Drinks & Wines</button>
+        </div>
+
+        <!-- Dietary Toggles -->
+        <div class="dietary-filters" id="dietaryFilters">
+          <div>
+            <input type="checkbox" id="dietVegetarian" class="dietary-checkbox" value="vegetarian">
+            <label for="dietVegetarian" class="dietary-label">Vegetarian</label>
+          </div>
+          <div>
+            <input type="checkbox" id="dietVegan" class="dietary-checkbox" value="vegan">
+            <label for="dietVegan" class="dietary-label">Vegan</label>
+          </div>
+          <div>
+            <input type="checkbox" id="dietGlutenFree" class="dietary-checkbox" value="gluten-free">
+            <label for="dietGlutenFree" class="dietary-label">Gluten-Free</label>
+          </div>
+          <div>
+            <input type="checkbox" id="dietNutFree" class="dietary-checkbox" value="nut-free">
+            <label for="dietNutFree" class="dietary-label">Nut-Free</label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Menu Dynamic Card Grid
+         ========================================================================== -->
+    <section class="container" id="menuListing">
+      <div class="menu-grid" id="menuGrid">
+        <!-- Shimmer loading state placeholder -->
+        <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+          <p style="color: var(--gold-primary); font-size: 1.1rem; letter-spacing: 0.1em; animation: pulse 1.5s infinite;">Loading culinary secrets...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer / Subscription & Contact Details
+       ========================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-column">
+          <a href="/" class="logo footer-logo">
+            <svg class="logo-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+            </svg>
+            <span>L'ÉTOILE</span>
+          </a>
+          <p class="footer-brand-desc">
+            A celestial culinary voyage, elevating premium seasonal gastronomy to fine art. Rated 3 Michelin Stars.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-icon" aria-label="Follow us on Instagram">IG</a>
+            <a href="#" class="footer-social-icon" aria-label="Follow us on Facebook">FB</a>
+            <a href="#" class="footer-social-icon" aria-label="Read our reviews on TripAdvisor">TA</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">The Experience</h4>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="/">The Concept</a></li>
+            <li class="footer-link-item"><a href="/menu">The Menu</a></li>
+            <li class="footer-link-item"><a href="/reservations">Reservations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-column-title">Seating Hours</h4>
+          <ul class="footer-contact-details">
+            <li><strong>Tuesday — Thursday</strong> 17:00 – 23:00</li>
+            <li><strong>Friday — Saturday</strong> 17:00 – 00:00</li>
+            <li><strong>Sunday — Monday</strong> Closed for Culinary R&D</li>
+          </ul>
+        </div>
+
+        <div class="footer-newsletter-column">
+          <h4 class="footer-column-title">Join The Starlist</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 5px;">Subscribe to receive seasonal menu announcements and exclusive chef tables.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email" class="newsletter-input" id="newsletterEmail" required>
+            <button type="submit" class="btn btn-gold btn-newsletter" id="newsletterSubmitBtn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 L'Étoile Fine Dining. All Rights Reserved. Designed for premium experience.</p>
+        <div class="footer-bottom-links">
+          <a href="#" id="privacyPolicy">Privacy Policy</a>
+          <a href="#" id="termsOfService">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/main.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>

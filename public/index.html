@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Experience L'Étoile, a premium Michelin-starred dining destination. Indulge in classic French techniques blended with modern culinary artistry. Reserve your table online.">
+  <meta name="keywords"
+    content="L'Étoile, fine dining, Michelin star restaurant, French gastronomy, table reservation, luxury dinner">
+  <meta name="author" content="L'Étoile Gastronomy">
+
+  <title>L'Étoile — Premium Fine Dining & Gastronomy</title>
+
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="/css/style.css">
+
+  <!-- Custom Favicon Placeholder (using SVG) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✨</text></svg>">
+</head>
+
+<body>
+
+  <!-- ==========================================================================
+       Header / Frosted Glass Navigation
+       ========================================================================== -->
+  <header class="header" id="mainHeader">
+    <div class="container nav-container">
+      <!-- Minimalist SVG Logo -->
+      <a href="/" class="logo" id="logoLink">
+        <svg class="logo-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+          </polygon>
+        </svg>
+        <span>L'ÉTOILE</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="/" class="nav-link active" id="navHome">Home</a>
+        <a href="/menu" class="nav-link" id="navMenuPage">Menu</a>
+        <a href="/reservations" class="nav-link" id="navReservations">Reservations</a>
+        <a href="/reservations" class="btn btn-gold btn-newsletter" id="navReserveBtn">Book Table</a>
+      </nav>
+
+      <!-- Hamburger Menu for Mobile devices -->
+      <button class="burger" id="burgerToggle" aria-label="Toggle Navigation Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==========================================================================
+         Hero Section
+         ========================================================================== -->
+    <section class="hero" id="homeHero">
+      <div class="hero-bg-media"></div>
+      <div class="hero-overlay-shadow"></div>
+      <div class="hero-content">
+        <h1 class="hero-logo-large text-gradient">L'Étoile</h1>
+        <div class="hero-divider">
+          <span class="hero-divider-line"></span>
+          <span class="hero-divider-star">✨ ✨ ✨</span>
+          <span class="hero-divider-line"></span>
+        </div>
+        <p class="hero-tagline">A Symphony of Sensory Gastronomy & Celestial Ambiance</p>
+        <div class="hero-buttons">
+          <a href="/reservations" class="btn btn-gold" id="heroReserveBtn">Reserve a Table</a>
+          <a href="/menu" class="btn btn-outline" id="heroExploreBtn">Explore the Menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Story / Philosophy Section
+         ========================================================================== -->
+    <section class="story-section section-padding" id="ourStory">
+      <div class="container">
+        <div class="story-grid">
+          <!-- Story Immersive Visual with Michelin stamp -->
+          <div class="story-media" id="storyVisual">
+            <img src="/assets/images/chef_work.jpg" alt="Chef assembling a gourmet masterpiece with absolute precision">
+            <div class="story-media-stamp">
+              <span>MICHELIN</span>
+              <span class="stamp-bold">2026</span>
+              <span>RATED</span>
+            </div>
+          </div>
+
+          <!-- Story Content -->
+          <div class="story-text">
+            <span class="section-subtitle">Our Heritage & Soul</span>
+            <h2 class="story-title text-gradient">Crafting Celestial Gastronomy</h2>
+            <p class="story-paragraph">
+              At L'Étoile, our philosophy centers on the artistic elevate of seasonal ingredients. Under the stellar
+              vision of Executive Chef Jean-Luc Laurent, we compose dining experiences that exist beyond taste—blending
+              textures, aromas, and visual aesthetics into memorable culinary poetry.
+            </p>
+            <blockquote class="story-chef-quote">
+              "We do not simply cook. We map the stars onto the palate, honoring the earth's natural rhythms with
+              absolute precision and creative respect."
+            </blockquote>
+            <p class="story-paragraph">
+              Every creation is paired with exceptionally curated grand cru wines and served in an atmosphere of quiet
+              luxury, glassmorphic structures, and warm golden glows.
+            </p>
+            <div class="story-signature">
+              <p class="chef-name">Jean-Luc Laurent</p>
+              <p class="chef-role">Executive Culinary Artist</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         Featured Chef's Specialties Section
+         ========================================================================== -->
+    <section class="specialties-section section-padding" id="chefFeatured">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">Savour The Masterpieces</span>
+          <h2 class="section-title text-gradient">Chef's Signature Selections</h2>
+          <p class="section-description">
+            A curated preview of our seasonal stars, designed to excite the senses and celebrate classic French
+            technique.
+          </p>
+        </div>
+
+        <!-- Specialties Grid (Dynamically Populated via API) -->
+        <div class="specialties-grid" id="specialtiesGrid">
+          <!-- Fallback items when JS is loading or offline -->
+          <div class="glass-card specialty-card">
+            <div class="specialty-card-img">
+              <img src="/assets/images/scallops.jpg" alt="Pan-Seared Hokkaido Scallops">
+              <span class="specialty-tag">Signature</span>
+            </div>
+            <div class="specialty-card-content">
+              <h3 class="specialty-card-title">Pan-Seared Hokkaido Scallops</h3>
+              <p class="specialty-card-desc">Pan-seared Hokkaido scallops, caramelized sunchoke purée, truffle foam, and
+                shaved hazelnut.</p>
+              <span class="specialty-card-price">$28</span>
+            </div>
+          </div>
+
+          <div class="glass-card specialty-card">
+            <div class="specialty-card-img">
+              <img src="/assets/images/filet_rossini.jpg" alt="Rossini Beef Tenderloin">
+              <span class="specialty-tag">Signature</span>
+            </div>
+            <div class="specialty-card-content">
+              <h3 class="specialty-card-title">Rossini Beef Tenderloin</h3>
+              <p class="specialty-card-desc">Prime beef tenderloin, seared foie gras, shaved black truffles, Yukon gold
+                potato mousseline, and Madeira jus.</p>
+              <span class="specialty-card-price">$68</span>
+            </div>
+          </div>
+
+          <div class="glass-card specialty-card">
+            <div class="specialty-card-img">
+              <img src="/assets/images/souffle.jpg" alt="Grand Cru Chocolate Soufflé">
+              <span class="specialty-tag">Signature</span>
+            </div>
+            <div class="specialty-card-content">
+              <h3 class="specialty-card-title">Grand Cru Chocolate Soufflé</h3>
+              <p class="specialty-card-desc">Warm, airy Valrhona chocolate soufflé (70% Guanaja), served with Madagascar
+                vanilla bean gelato.</p>
+              <span class="specialty-card-price">$18</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dynamic Menu Callout -->
+        <div style="text-align: center; margin-top: 50px;">
+          <a href="/menu" class="btn btn-outline" id="viewFullMenuBtn">View Full Interactive Menu</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       Footer / Subscription & Contact Details
+       ========================================================================== -->
+  <footer class="footer" id="mainFooter">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand identity -->
+        <div class="footer-brand-column">
+          <a href="/" class="logo footer-logo">
+            <svg class="logo-star" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon
+                points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+              </polygon>
+            </svg>
+            <span>L'ÉTOILE</span>
+          </a>
+          <p class="footer-brand-desc">
+            A celestial culinary voyage, elevating premium seasonal gastronomy to fine art. Rated 3 Michelin Stars.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="footer-social-icon" aria-label="Follow us on Instagram">IG</a>
+            <a href="#" class="footer-social-icon" aria-label="Follow us on Facebook">FB</a>
+            <a href="#" class="footer-social-icon" aria-label="Read our reviews on TripAdvisor">TA</a>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div>
+          <h4 class="footer-column-title">The Experience</h4>
+          <ul class="footer-links">
+            <li class="footer-link-item"><a href="/">The Concept</a></li>
+            <li class="footer-link-item"><a href="/menu">The Menu</a></li>
+            <li class="footer-link-item"><a href="/reservations">Reservations</a></li>
+          </ul>
+        </div>
+
+        <!-- Opening Hours -->
+        <div>
+          <h4 class="footer-column-title">Seating Hours</h4>
+          <ul class="footer-contact-details">
+            <li><strong>Tuesday — Thursday</strong> 17:00 – 23:00</li>
+            <li><strong>Friday — Saturday</strong> 17:00 – 00:00</li>
+            <li><strong>Sunday — Monday</strong> Closed for Culinary R&D</li>
+          </ul>
+        </div>
+
+        <!-- Contact & Newsletter -->
+        <div class="footer-newsletter-column">
+          <h4 class="footer-column-title">Join The Starlist</h4>
+          <p style="font-size: 0.9rem; margin-bottom: 5px;">Subscribe to receive seasonal menu announcements and
+            exclusive chef tables.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="Enter your email" class="newsletter-input" id="newsletterEmail" required>
+            <button type="submit" class="btn btn-gold btn-newsletter" id="newsletterSubmitBtn">Subscribe</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 L'Étoile Fine Dining. All Rights Reserved. Designed for premium experience.</p>
+        <div class="footer-bottom-links">
+          <a href="#" id="privacyPolicy">Privacy Policy</a>
+          <a href="#" id="termsOfService">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="/js/main.js"></script>
+  <script src="/js/bookings.js"></script>
+</body>
+
+</html>

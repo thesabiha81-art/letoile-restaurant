@@ -1,0 +1,16 @@
+[
+  {
+    "id": "RSV-MPO2DKJ0",
+    "name": "Jean-Luc Picard",
+    "email": "picard@enterprise.fed",
+    "phone": "+1 (555) 170-1D",
+    "date": "2026-05-28",
+    "time": "19:00",
+    "guests": 4,
+    "zone": "chef",
+    "zoneName": "La Table du Chef",
+    "requests": "Earl Grey tea, hot.",
+    "status": "confirmed",
+    "createdAt": "2026-05-27T12:52:29.100Z"
+  }
+]
